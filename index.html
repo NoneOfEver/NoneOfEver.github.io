@@ -33,6 +33,15 @@ title: Boming Pan
   </div>
 </section>
 
+<section class="section" aria-labelledby="recent-posts-title">
+  <h2 id="recent-posts-title">Recent Posts</h2>
+  <div class="entries">
+    {% for post in site.posts limit:5 %}
+    {% include post-row.html post=post %}
+    {% endfor %}
+  </div>
+</section>
+
 <footer class="foot">
   <div class="content">
     <span>NoneOfEver</span>

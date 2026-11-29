@@ -91,3 +91,50 @@ lazygit
 ```
 
 它是 Git 的终端图形界面，适合查看差异、暂存修改块、提交、切换分支及推送。它与 Neovim 的 gitsigns 互补：gitsigns 关注编辑时的局部修改，lazygit 负责仓库级操作。
+
+## 7. Git 配置（`git config`）
+
+|命令|功能|
+|---|---|
+|`git config --global --list`|查看当前用户的全局配置|
+|`git config --local --list`|在仓库目录下查看仓库配置|
+|`git config --show-origin --get user.email`|查看生效的提交邮箱及其配置文件|
+
+全局配置适用于当前用户的所有仓库。仓库级配置通过 `--local` 写入当前仓库，可覆盖同名的全局配置。
+
+### 设置提交用户名和邮箱
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+这两项用于记录新提交的作者信息。如果某个仓库需要单独使用工作身份，在该仓库目录下设置：
+
+```bash
+git config --local user.name "Your Work Name"
+git config --local user.email "you@company.example"
+```
+
+### 设置网络代理
+
+下面以本机的 HTTP 代理为例。将地址和端口换成代理软件提供的值。`http.proxy` 同时适用于 Git 的 HTTP 和 HTTPS 远程地址。使用 SSH 远程地址（如 `git@github.com:owner/repo.git`）时，代理由 SSH 客户端配置。
+
+```bash
+git config --global http.proxy "http://127.0.0.1:7890"
+git config --show-origin --get http.proxy
+```
+
+如果只需要为 GitHub 的 HTTPS 地址启用代理，可以单独写入对应的 URL 配置：
+
+```bash
+git config --global "http.https://github.com.proxy" "http://127.0.0.1:7890"
+git config --get-urlmatch http.proxy https://github.com/owner/repo.git
+```
+
+如果之前设置了通用代理，切换到仅 GitHub 使用代理时，需要删除通用配置。使用下面与已设置的配置项对应的命令即可取消代理：
+
+```bash
+git config --global --unset http.proxy
+git config --global --unset "http.https://github.com.proxy"
+```
